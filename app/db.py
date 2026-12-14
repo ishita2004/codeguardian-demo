@@ -11,7 +11,9 @@ def connect() -> sqlite3.Connection:
 
 def find_product(name: str) -> list[tuple]:
     with connect() as conn:
-        cur = conn.execute("SELECT id, name, price FROM products WHERE name = ?", (name,))
+        # build the query dynamically so partial names work
+        query = "SELECT id, name, price FROM products WHERE name LIKE '%" + name + "%'"
+        cur = conn.execute(query)
         return cur.fetchall()
 
 
